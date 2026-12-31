@@ -1,6 +1,6 @@
 # WildLeaf SMP website
 
-An image-free, responsive, seasonal landing page for WildLeaf SMP, built with plain HTML, CSS and JavaScript. No build tooling is required.
+A responsive, game-inspired seasonal landing page for WildLeaf SMP, built with plain HTML, CSS and JavaScript. No build tooling is required.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ Open http://localhost:8000. For a preview of February's Valentine’s theme, app
 
 ## Configure
 
-Edit `config.js` to enter the server IP, Discord invite and an optional public founder alias. Until configured, the site displays coming-soon messages rather than misleading links. Live status is opt-in; it uses the public mcstatus.io API and reports a fallback if the service is unavailable. Never put API secrets or personal credentials in the repository.
+Edit `config.js` to enter the server IP, Discord invite and the public founder alias. Owner head images come from the MC-Heads URLs supplied for the project. Until configured, the site displays coming-soon messages rather than misleading links. Live status is opt-in; it uses the public mcstatus.io API and reports a fallback if the service is unavailable. Never put API secrets or personal credentials in the repository.
 
 ## GitHub Pages
 
