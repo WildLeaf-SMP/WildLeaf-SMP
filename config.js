@@ -1,9 +1,10 @@
 // Edit these values when your server and Discord are ready.
-// All values are public: NEVER put a secret or token here.
+// Never put credentials or a private token in this file; it is public.
 window.WILDLEAF_CONFIG = {
-  serverAddress: "", // e.g. "play.wildleafsmp.xyz"
-  discordInvite: "", // e.g. "https://discord.gg/YOUR_INVITE"
-  founderDisplayName: "imSeaJayy", // your optional public in-game alias
-  seasonalTheme: "auto", // "auto" (February = Valentine's), "spring", or "valentine"
-  enableLiveStatus: false // Set true after filling in serverAddress; uses public mcstatus.io API.
+  serverAddress: "", // Set once connections are ready.
+  plannedAddress: "play.wildleafsmp.xyz", // Proposed address, shown as planned until configured.
+  discordInvite: "",
+  founderDisplayName: "imSeaJayy",
+  seasonalTheme: "auto", // "auto", "spring", or "valentine"
+  enableLiveStatus: false // Optional public mcstatus.io Java status lookup.
 };
