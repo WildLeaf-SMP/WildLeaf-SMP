@@ -12,6 +12,8 @@ from urllib.error import HTTPError, URLError
 
 API = "https://discord.com/api/v10"
 MAX_IMAGE_BYTES = 4 * 1024 * 1024
+# The Discord server previously hosted unrelated projects. Only WildLeaf-era posts are public.
+WILDLEAF_START = dt.datetime(2026, 12, 30, 5, 0, tzinfo=dt.timezone.utc)
 TOKEN = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
 CHANNEL = os.environ.get("DISCORD_CHANNEL_ID", "").strip()
 SITE = Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
@@ -89,6 +91,13 @@ def get_image(message, message_id):
             continue
     return ""
 
+def is_wildleaf_announcement(message):
+    try:
+        published = dt.datetime.fromisoformat(str(message.get("timestamp", "")).replace("Z", "+00:00"))
+        return published.tzinfo is not None and published >= WILDLEAF_START
+    except (TypeError, ValueError):
+        return False
+
 def main():
     if not TOKEN:
         print("No Discord bot secret configured; publishing the website's existing fallback announcements.")
@@ -112,8 +121,8 @@ def main():
     elif eligible and not readable:
         print("Messages returned without readable text. Check Message Content Intent in the Discord Developer Portal.")
     posts = []
-    for message in messages:
-        if not isinstance(message, dict) or message.get("type") not in (0, 19):
+    for message in eligible:
+        if not is_wildleaf_announcement(message):
             continue
         message_id = str(message.get("id", ""))
         if not re.fullmatch(r"\d{16,22}", message_id):
