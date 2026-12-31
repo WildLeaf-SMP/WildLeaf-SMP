@@ -51,7 +51,7 @@ def pick_title_body(message):
         rest = sanitize(embed.get("description"))
     if not first:
         return "", ""
-    headline = re.sub(r"^[#*\s]+|[*\s]+$", "", first).strip()
+    headline = re.sub(r"^#{1,3}\s+", "", first).strip()
     if len(headline) > 160:
         rest = headline[160:].lstrip() + ("\n" + rest if rest else "")
         headline = headline[:157].rstrip() + "…"
