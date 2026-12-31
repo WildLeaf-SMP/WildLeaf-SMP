@@ -3,87 +3,122 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171f15">
-  <meta name="description" content="WildLeaf SMP is a seasonal Minecraft Java Edition survival multiplayer server. Build, explore, and make this world your home.">
-  <meta property="og:title" content="WildLeaf SMP — Minecraft Survival">
-  <meta property="og:description" content="A seasonal Minecraft Java Edition SMP.">
-  <title>WildLeaf SMP | Minecraft Survival</title>
+  <meta name="theme-color" content="#344b2f">
+  <meta name="description" content="WildLeaf SMP — a seasonal Minecraft Java survival community. Check out the latest announcements, meet the owners, and get ready to join.">
+  <title>WildLeaf SMP — Official Minecraft Server</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./config.js" defer></script>
   <script src="./script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="nav shell" aria-label="Main navigation">
-      <a href="#top" class="brand" aria-label="WildLeaf SMP home"><span class="pixel-mark" aria-hidden="true"></span><span>WildLeaf<span class="brand-sub">SMP</span></span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span></button>
-      <div class="nav-links" id="navigation">
-        <a href="#about">About</a><a href="#season">Seasons</a><a href="#team">Owners</a><a href="#join" class="button nav-cta">Join the SMP <span aria-hidden="true">↗</span></a>
+  <a class="skip-link" href="#news">Skip to content</a>
+  <header id="home">
+    <div class="utility">
+      <div class="container utility-inner"><span><span class="dot"></span> Minecraft Java Edition</span><span data-season-label>Season 1 · Spring</span></div>
+    </div>
+    <div class="masthead">
+      <div class="masthead-pattern" aria-hidden="true"></div>
+      <div class="container masthead-inner">
+        <a class="wordmark" href="#home" aria-label="WildLeaf SMP home"><span class="brand-leaf" aria-hidden="true"></span><span class="logo-text">Wild<span>Leaf</span><small>SMP</small></span></a>
+        <p>A seasonal Minecraft survival server</p>
+        <div class="masthead-connect">
+          <span class="masthead-address"><small data-address-label>Planned server IP</small><strong data-server-address>play.wildleafsmp.xyz</strong></span>
+          <button data-copy-address class="copy-ip" disabled type="button" aria-label="Copy server IP">Copy IP</button>
+        </div>
+        <p data-copy-message class="masthead-note" aria-live="polite">Server not open just yet.</p>
+      </div>
+    </div>
+    <nav class="navigation" aria-label="Main navigation">
+      <div class="container nav-inner">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation" type="button">☰ <span>Menu</span></button>
+        <div id="nav-links" class="nav-links">
+          <a href="#home" class="home-link">Home</a><a href="#news">News</a><a href="#play">How to play</a><a href="#owners">Owners</a>
+        </div>
+        <a class="nav-discord" href="#discord">Discord <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="terrain terrain-back" aria-hidden="true"></div><div class="terrain terrain-front" aria-hidden="true"></div>
-      <div class="shell hero-layout">
-        <div class="hero-content">
-          <div class="game-edition"><span class="square-dot"></span>Minecraft Java Edition <span class="slash">/</span> Survival Multiplayer</div>
-          <h1>WILDLEAF<span>SMP</span></h1>
-          <p class="hero-tagline">Build your story. Grow together.</p>
-          <p class="hero-description">A seasonal Minecraft SMP where builders, explorers, and friends can make a world their own.</p>
-          <div class="hero-actions"><a class="button primary" href="#join">How to join <span aria-hidden="true">→</span></a><a class="button secondary" href="#about">Explore WildLeaf</a></div>
-          <div class="hero-season"><span class="season-indicator"></span><span data-season-label>Season One · Spring</span></div>
-        </div>
-        <div class="server-panel" id="connect">
-          <div class="server-panel-head"><span class="square-icon" aria-hidden="true">W</span><div><h2>WildLeaf SMP</h2><p>Server information</p></div><div class="status" data-status><span class="status-dot"></span><span data-status-text>Coming soon</span></div></div>
-          <div class="server-panel-body">
-            <div class="info-grid"><div><span class="label">Game mode</span><strong>Survival SMP</strong></div><div><span class="label">Edition</span><strong>Java Edition</strong></div></div>
-            <div class="season-info"><span class="label">Current season</span><strong data-season-status>SPRING</strong></div>
-            <div class="address-label">Server IP</div>
-            <div class="address-box"><strong data-server-address>Coming soon</strong><button class="copy-button" data-copy-address disabled>Copy IP</button></div>
-            <p class="server-note" data-server-note>Server connection details will be announced at launch.</p>
-            <a href="#join" class="button panel-cta">Get ready to join <span aria-hidden="true">→</span></a>
-            <div class="copy-feedback" data-copy-message aria-live="polite"></div>
+  <main class="container layout">
+    <div class="main-column">
+      <section id="news">
+        <div class="section-bar"><h1>Server news</h1><span>Announcements & updates</span></div>
+        <article class="post">
+          <header class="post-header">
+            <span class="post-marker" aria-hidden="true">W</span>
+            <div><div class="post-type">Announcement</div><h2>Welcome to WildLeaf!</h2><p class="byline">WildLeaf Team • December 30, 2026</p></div>
+          </header>
+          <div class="post-body">
+            <p>Hey! Welcome to WildLeaf SMP.</p>
+            <p>We're putting together a new Java survival server with a seasonal twist. We want WildLeaf to be a place where you can log on, build what you want, meet new people, and actually feel like you're part of the community.</p>
+            <p>You'll see us around in-game too. We're not just here to run the server behind the scenes. We're here to play, check out your builds, and get to know everyone.</p>
+            <p><strong>We're still getting everything ready for our first season.</strong> Watch this page for launch info and announcements.</p>
           </div>
+        </article>
+        <article class="post season-post" id="season">
+          <header class="post-header">
+            <span class="post-marker season-marker" aria-hidden="true"><i></i></span>
+            <div><div class="post-type" data-season-kicker>Upcoming season</div><h2 data-season-name>Season One: Spring</h2><p class="byline">WildLeaf Team</p></div>
+          </header>
+          <div class="post-body">
+            <div class="season-banner">
+              <span class="season-decoration" aria-hidden="true"></span>
+              <div><span>Season 01</span><strong data-season-banner>Spring</strong><small>WildLeaf SMP</small></div>
+            </div>
+            <p data-season-description>The first season of WildLeaf will be spring-themed. Think fresh starts and a world to make your own.</p>
+            <p>February will bring a Valentine's theme to the server. More details about the season and what we're working on will come as we get closer to launch.</p>
+          </div>
+        </article>
+      </section>
+      <section id="play" class="play-section">
+        <div class="section-bar"><h2>How to play</h2><span>Java Edition</span></div>
+        <div class="post play-post">
+          <h3>Joining WildLeaf</h3>
+          <p data-play-note>We're not open to players yet. Once the server launches, joining will be simple:</p>
+          <ol class="steps">
+            <li><span>01</span><div>Open <strong>Minecraft: Java Edition</strong>.</div></li>
+            <li><span>02</span><div>Go to <strong>Multiplayer</strong> and select <strong>Add Server</strong>.</div></li>
+            <li><span>03</span><div>Enter our server IP and join once we're online.</div></li>
+          </ol>
+          <details><summary>Can I join from Bedrock Edition?</summary><p>No. WildLeaf SMP is a Java Edition server.</p></details>
+          <details><summary>When does WildLeaf open?</summary><p>We haven't announced a launch date yet. Check back for updates.</p></details>
         </div>
-      </div>
-    </section>
-    <div class="world-strip" aria-label="Server features"><div class="shell world-strip-layout"><span><i class="strip-dot"></i>Java Edition</span><span><i class="strip-dot"></i>Seasonal Survival</span><span><i class="strip-dot"></i>Community First</span></div></div>
-    <section id="about" class="section shell">
-      <div class="section-head"><p class="kicker">The WildLeaf experience</p><h2>Your next survival world.</h2><p>WildLeaf is for players who want creative freedom, a fresh seasonal atmosphere, and a real community.</p></div>
-      <div class="feature-grid">
-        <article class="feature"><span class="feature-icon leaf-icon" aria-hidden="true"><i></i></span><h3>Seasonal survival</h3><p>Watch WildLeaf change with the seasons. Every theme brings a new atmosphere to the world you call home.</p></article>
-        <article class="feature"><span class="feature-icon blocks-icon" aria-hidden="true"><i></i><i></i><i></i></span><h3>Crafted by builders</h3><p>Experienced building and server management come together to deliver a thoughtfully crafted multiplayer experience.</p></article>
-        <article class="feature"><span class="feature-icon heart-icon" aria-hidden="true">♥</span><h3>A real community</h3><p>Our staff are part of the community, not separate from it. Say hello, show off your builds, and make yourself at home.</p></article>
-      </div>
-    </section>
-    <section class="season-section" id="season">
-      <div class="shell season-layout">
-        <div class="season-art">
-          <div class="season-art-top"><span data-season-kicker>Season 01</span><span data-season-month>First season</span></div>
-          <div class="season-art-center" aria-hidden="true"><div class="season-pixel-leaf"></div></div>
-          <div><p class="season-art-label">WildLeaf SMP</p><h2 data-season-name>Spring awakening.</h2><p data-season-description>Fresh worlds, fresh starts, and endless room to make something your own.</p></div>
+      </section>
+    </div>
+    <aside class="sidebar" aria-label="Community information">
+      <section class="widget server-widget">
+        <h2>Server status</h2>
+        <div class="widget-body">
+          <div class="status" data-status><span class="status-dot"></span><strong data-status-text>In development</strong></div>
+          <dl class="server-details"><div><dt>Game</dt><dd>Survival SMP</dd></div><div><dt>Edition</dt><dd>Java</dd></div><div><dt>Season</dt><dd data-season-status>Spring</dd></div></dl>
+          <a class="widget-button" href="#play">How to join <span aria-hidden="true">→</span></a>
         </div>
-        <div class="season-copy"><p class="kicker">Change with the seasons</p><h2>Season One: Spring</h2><p>WildLeaf begins with a fresh spring-inspired world. In February, expect a Valentine’s-themed twist on the look and feel of the server.</p>
-          <div class="season-list"><div class="season-list-row"><i class="season-swatch"></i><div><strong>Spring</strong><small>Season One theme</small></div><span class="season-label">Season theme</span></div><div class="season-list-row"><i class="season-swatch pink"></i><div><strong>Valentine’s</strong><small>February theme</small></div><span class="season-label pink">Special theme</span></div></div>
+      </section>
+      <section class="widget" id="discord">
+        <h2>Discord</h2>
+        <div class="widget-body">
+          <p>Chat with the community, get updates, and hang out with us.</p>
+          <a class="widget-button discord-button" data-discord-link aria-disabled="true"><span data-discord-text>Invite coming soon</span><span aria-hidden="true">↗</span></a>
         </div>
-      </div>
-    </section>
-    <section class="section shell" id="team">
-      <div class="section-head"><p class="kicker">Meet the owners</p><h2>Run by real players.</h2><p>Two owners, one shared goal: make WildLeaf a place where players enjoy spending their time.</p></div>
-      <div class="team-grid">
-        <article class="team-card"><div class="team-avatar"><span aria-hidden="true">F</span><img src="https://mc-heads.net/avatar/8d320a7a69f74b20ba0e98c30cbdd7d6" width="96" height="96" alt="Flo990303 Minecraft avatar" loading="lazy" referrerpolicy="no-referrer"></div><div class="team-info"><p class="role">Owner · Building</p><h3>Flo990303</h3><p>A veteran Minecraft builder with years of experience, including professional commissions. Flo leads WildLeaf's creative development and builds.</p><a href="https://www.planetminecraft.com/member/flo990303/" class="team-link" target="_blank" rel="noopener noreferrer">View Planet Minecraft portfolio <span aria-hidden="true">↗</span></a></div></article>
-        <article class="team-card"><div class="team-avatar"><span aria-hidden="true">S</span><img src="https://mc-heads.net/avatar/e935eb098cac449390a7132113292a91" width="96" height="96" alt="imSeaJayy Minecraft avatar" loading="lazy" referrerpolicy="no-referrer"></div><div class="team-info"><p class="role">Owner · Operations & moderation</p><h3 data-founder-name>imSeaJayy</h3><p>A STEM student with technical and moderation experience across four successful Minecraft servers. Handles WildLeaf's backend, panel management, and community moderation.</p></div></article>
-      </div>
-    </section>
-    <section class="join-section" id="join">
-      <div class="shell join-layout"><div class="join-copy"><p class="kicker">Ready to play?</p><h2>Join the WildLeaf SMP.</h2><p>Find friends, keep up with server announcements, and get ready to start your next survival adventure.</p><a class="button discord-button" data-discord-link href="#join" aria-disabled="true"><span data-discord-text>Discord invite coming soon</span><span aria-hidden="true">↗</span></a></div>
-        <div class="instructions"><h3>How to connect</h3><ol><li><span>01</span><div>Open Minecraft: Java Edition</div></li><li><span>02</span><div>Select <strong>Multiplayer → Add Server</strong></div></li><li><span>03</span><div>Enter the WildLeaf server address.</div></li></ol><a class="team-link" href="#connect">View server information ↑</a></div>
-      </div>
-    </section>
+      </section>
+      <section id="owners" class="widget">
+        <h2>Meet the owners</h2>
+        <div class="owner">
+          <img class="avatar" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAACXBIWXMAAA7EAAAOxAGVKw4bAAACSUlEQVR4nO3dQUrEQBBA0c4kkBzFne68/w1cehSFkXHpWkjo4fPeAZqC/tSuk2WM8RgQcZs9AJxJ0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUraxHLNngNPY0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJ2RafMSDEhiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUrZx22fPAKexoUkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGT4uf1pNjQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE3KNi569f3z/XnJuWOMse4vl53Nn6vu8Mr7s6FJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBk7Ks++tj9hDP4v71MXuEf9uOt9kjPBUbmhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJWdbj3atvMmxoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KT8AhHzDhfT6OYsAAAAAElFTkSuQmCC" width="58" height="58" alt="Flo990303's Minecraft head">
+          <div class="owner-copy"><strong>Flo990303</strong><span class="owner-role">Owner • Building</span></div>
+          <p>Long-time Minecraft builder with paid commission experience. In charge of WildLeaf's builds and seasonal designs.</p>
+          <a class="profile-link" href="https://www.planetminecraft.com/member/flo990303/" target="_blank" rel="noopener noreferrer">Planet Minecraft profile ↗</a>
+        </div>
+        <div class="owner">
+          <img class="avatar" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAACXBIWXMAAA7EAAAOxAGVKw4bAAADY0lEQVR4nO3dPYpYZRiG4Xd+kpnJ7yB2oiLiDiLY2dnYWAiCm0h2IKZwDXYuQQQ7WwsrBau0NjZBxIyQmGjGTfgSc3NdC3g4HG6+7nzn4ItPPr2cl8yN09OV3evHV1Z2Z2aOT67u7F67vrI7M3O09MybDl/0A8B/SdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFKOL548edHP8P+x8zH5zMxsfZt9+/x8aXnmZSzDCU2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAialONfH1+sDJ+d7v34/PfHf63svnb4bGV3Zubvy6Od3d+eruzOzByd7NzrcHp0vLI744QmRtCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIOLn/84XJj+Ofvvt6YnZmZw7PFv8wvOby588xXru59XX94erKy+/Zbd1Z2Z5zQxAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEk5+Ojd91auMfj84/c3Zmdm5o1XzneGz3ZmZ2Zm67aBk2tLwzN/HN5e2b13/8uV3RknNDGCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTcnD54MHOz+u/+WpjdmZmXn++8wn1Z99+v7K76f7dD9a2Hz7dec/v3PlwZXfGCU2MoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAialIOf7t5bucZgru3Mzsy8eevWyu7Bq3s/gp+zvektD2fnGoNnz56u7M44oYkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAialON/Lv5cGT6aGyu7MzO/zKOd4UdLuzNzeH66s3u2szszc3hzZ/f5xZOd4XFCEyNoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiblX39SPs4jQy5MAAAAAElFTkSuQmCC" width="58" height="58" alt="imSeaJayy's Minecraft head">
+          <div class="owner-copy"><strong data-founder-name>imSeaJayy</strong><span class="owner-role">Owner • Technical & moderation</span></div>
+          <p>STEM student with experience managing and moderating four successful servers. Handles the backend, panel, and community moderation.</p>
+        </div>
+      </section>
+      <section class="widget note-widget"><h2>A little about us</h2><div class="widget-body"><p>We're a small team working on a server we'd want to play on ourselves. Build, explore, make friends, and be yourself.</p></div></section>
+    </aside>
   </main>
-  <footer class="site-footer"><div class="shell footer-layout"><a href="#top" class="brand" aria-label="WildLeaf SMP home"><span class="pixel-mark" aria-hidden="true"></span><span>WildLeaf<span class="brand-sub">SMP</span></span></a><p>© <span data-year>2026</span> WildLeaf SMP. Not affiliated with Mojang or Microsoft.</p><a class="footer-top" href="#top">Back to top ↑</a></div></footer>
+  <footer class="site-footer">
+    <div class="container footer-inner"><div><strong>WildLeaf SMP</strong><p>© <span data-year>2026</span> WildLeaf SMP. Not affiliated with Mojang or Microsoft.</p></div><a href="#home">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>
