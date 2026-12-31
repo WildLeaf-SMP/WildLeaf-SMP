@@ -16,9 +16,14 @@
     set("[data-season-name]", "Love in bloom.");
     set("[data-season-description]", "A little extra warmth and a fresh seasonal look for the WildLeaf community.");
     set("[data-season-month]", "February");
-    select('meta[name="theme-color"]').content = "#34272e";
+    select('meta[name="theme-color"]').content = "#22171d";
   }
   if (cfg.founderDisplayName) set("[data-founder-name]", cfg.founderDisplayName);
+  document.querySelectorAll(".team-avatar img").forEach(img => {
+    const showFallback = () => { img.hidden = true; };
+    img.addEventListener("error", showFallback);
+    if (img.complete && img.naturalWidth === 0) showFallback();
+  });
 
   const toggle = select(".menu-toggle");
   const menu = select("#navigation");
@@ -47,7 +52,7 @@
         await navigator.clipboard.writeText(serverAddress);
         copy.textContent = "Copied!";
         set("[data-copy-message]", "Server address copied to your clipboard.");
-        window.setTimeout(() => { copy.textContent = "Copy IP"; set("[data-copy-message]", "Java Edition only."); }, 2400);
+        window.setTimeout(() => { copy.textContent = "Copy IP"; set("[data-copy-message]", ""); }, 2400);
       } catch {
         set("[data-copy-message]", "Copy the address above to join.");
       }
