@@ -49,20 +49,83 @@
     }catch{status.dataset.state="unknown";set("[data-status-text]","Status unavailable");}
   }
 
-  // Only display plain text from the published feed; never inject Discord HTML.
+  // Only render safe elements from the published Discord feed.
   const clean=(v,max)=>typeof v==="string"?v.trim().slice(0,max):"";
   const isoDate=(v)=>{const d=new Date(v);return !Number.isNaN(d.getTime())?d:null};
   const formatDate=(v)=>{const d=isoDate(v);return d?d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}):""};
   const safeImage=(v)=>typeof v==="string"&&/^announcement-assets\/[0-9]{16,22}\.(?:png|jpg|jpeg|webp|gif)$/i.test(v)?v:"";
   const el=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;};
+  // Render Discord Markdown as DOM elements, never as HTML.
+  function safeLink(value){
+    try{const url=new URL(value);return ["https:","http:"].includes(url.protocol)&&!url.username&&!url.password?url.href:"";}catch{return "";}
+  }
+  function appendInline(parent,source,depth=0){
+    if(depth>8){parent.append(document.createTextNode(source));return;}
+    const tokens=/\\([\\`*_~|#\[\]()<>{}])|`([^`\n]+)`|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|<(https?:\/\/[^\s>]+)>|(https?:\/\/[^\s<>]+)|\*\*\*([^\n]+?)\*\*\*|\*\*([^\n]+?)\*\*|__([^\n]+?)__|~~([^\n]+?)~~|\|\|([^\n]+?)\|\||\*([^*\n]+?)\*|_([^_\n]+?)_/gi;
+    let pos=0,m;
+    while((m=tokens.exec(source))){
+      if(m.index>pos)parent.append(document.createTextNode(source.slice(pos,m.index)));
+      const [raw,escaped,code,label,target,angle,plain,both,bold,under,strike,spoiler,italic,underscore]=m;
+      if(escaped)parent.append(document.createTextNode(escaped));
+      else if(code)parent.append(el("code","discord-code",code));
+      else if(target||angle||plain){
+        let url=target||angle||plain,suffix="";
+        if(plain){const end=url.match(/[.,!?;:]+$/);if(end){suffix=end[0];url=url.slice(0,-suffix.length);}}
+        const href=safeLink(url);
+        if(href){const a=el("a","discord-link");a.href=href;a.target="_blank";a.rel="noopener noreferrer";if(label)appendInline(a,label,depth+1);else a.textContent=url;parent.append(a);if(suffix)parent.append(document.createTextNode(suffix));}
+        else parent.append(document.createTextNode(raw));
+      }else if(spoiler){
+        const button=el("button","discord-spoiler");button.type="button";button.setAttribute("aria-label","Reveal spoiler");button.setAttribute("aria-pressed","false");
+        button.textContent=spoiler;button.addEventListener("click",()=>{const revealed=button.getAttribute("aria-pressed")!=="true";button.setAttribute("aria-pressed",String(revealed));button.setAttribute("aria-label",revealed?"Hide spoiler":"Reveal spoiler");});parent.append(button);
+      }else if(both){const strong=el("strong"),em=el("em");appendInline(em,both,depth+1);strong.append(em);parent.append(strong);}
+      else{const tag=bold?"strong":under?"u":strike?"s":"em";const part=el(tag);appendInline(part,bold||under||strike||italic||underscore||raw,depth+1);parent.append(part);}
+      pos=tokens.lastIndex;
+    }
+    if(pos<source.length)parent.append(document.createTextNode(source.slice(pos)));
+  }
+  function markdown(source){
+    const out=el("div","discord-markdown"),lines=source.replace(/\r\n?/g,"\n").split("\n");
+    let paragraph=[],list=null,quote=null;
+    const flush=()=>{if(paragraph.length){const p=el("p");appendInline(p,paragraph.join("\n"));out.append(p);paragraph=[];}list=null;quote=null;};
+    for(let i=0;i<lines.length;i++){
+      const line=lines[i];let m;
+      if(/^\s*```/.test(line)){
+        flush();const code=[];for(i++;i<lines.length&&!/^\s*```/.test(lines[i]);i++)code.push(lines[i]);
+        const pre=el("pre","discord-code-block");pre.append(el("code","",code.join("\n")));out.append(pre);continue;
+      }
+      if(!line.trim()){flush();continue;}
+      if((m=line.match(/^(#{1,3})\s+(.+)$/))){flush();const h=el("h"+(m[1].length+3),"discord-heading");appendInline(h,m[2]);out.append(h);continue;}
+      if((m=line.match(/^\s*(?:([-+*])|(\d+)[.)])\s+(.+)$/))){
+        const kind=m[2]?"ol":"ul";
+        if(paragraph.length)flush();quote=null;
+        if(!list||list.tagName.toLowerCase()!==kind){list=el(kind,"discord-list");if(m[2])list.start=Number(m[2]);out.append(list);}
+        const li=el("li");appendInline(li,m[3]);list.append(li);continue;
+      }
+      if((m=line.match(/^\s*(>>>|>)\s?(.*)$/))){
+        if(paragraph.length)flush();list=null;
+        if(!quote){quote=el("blockquote","discord-quote");out.append(quote);}
+        if(quote.childNodes.length)quote.append(document.createTextNode("\n"));appendInline(quote,m[2]);
+        if(m[1]===">>>"){if(i+1<lines.length){quote.append(document.createTextNode("\n"));appendInline(quote,lines.slice(i+1).join("\n"));}break;}continue;
+      }
+      if((m=line.match(/^-#\s+(.*)$/))){flush();const sub=el("p","discord-subtext");appendInline(sub,m[1]);out.append(sub);continue;}
+      list=null;quote=null;paragraph.push(line);
+    }
+    flush();return out;
+  }
+  function plainSummary(source,max){
+    const rendered=markdown(source);rendered.querySelectorAll(".discord-spoiler").forEach(node=>node.replaceWith(document.createTextNode("[spoiler]")));
+    const plain=Array.from(rendered.children,node=>node.textContent).join(" ").replace(/\s+/g," ").trim();
+    return plain.length>max?plain.slice(0,max).trim()+"…":plain;
+  }
+  function richTitle(element,value){element.replaceChildren();appendInline(element,value);}
   function renderFeed(items){
     const posts=items.filter(p=>p&&/^[0-9]{16,22}$/.test(String(p.id))&&clean(p.title,160)).slice(0,8);
     if(!posts.length)return;
     const front=posts[0];
     set("[data-feature-category]","From Discord");set("[data-feature-date]",formatDate(front.publishedAt));
-    set("[data-feature-title]",clean(front.title,160));
-    const frontSummary=clean(front.body,230);
-    set("[data-feature-summary]",frontSummary?frontSummary+(clean(front.body,5000).length>230?"…":""):"Check out the latest update from WildLeaf.");
+    richTitle($("[data-feature-title]"),clean(front.title,160));
+    const frontSummary=plainSummary(clean(front.body,5000),230);
+    set("[data-feature-summary]",frontSummary||"Check out the latest update from WildLeaf.");
     $("[data-feature-link]").href="#announcement-"+front.id;
     set("[data-feed-label]","Synced from the Discord announcements channel");
     const art=$("[data-season-art]"),heroImg=$("[data-feature-image]"),image=safeImage(front.image);
@@ -70,14 +133,14 @@
     const feed=$("[data-news-feed]");
     feed.replaceChildren();
     posts.forEach((post,i)=>{
-      const imgPath=safeImage(post.image),title=clean(post.title,160),body=clean(post.body,5000),summary=body.length>220?body.slice(0,220).trim()+"…":body;
+      const imgPath=safeImage(post.image),title=clean(post.title,160),body=clean(post.body,5000);
       const card=el("article","news-card"+(imgPath?" with-photo":""));card.id="announcement-"+post.id;
       if(imgPath){const im=el("img","news-card-image");im.alt="Screenshot shared with the "+title+" announcement";im.loading="lazy";im.addEventListener("error",()=>{im.remove();card.classList.remove("with-photo");},{once:true});im.src="./"+imgPath;card.append(im);}
       const inner=el("div","news-card-content"),meta=el("div","news-meta");
       meta.append(el("span","category","Discord update"),el("time","",formatDate(post.publishedAt)));
-      inner.append(meta,el("h3","",title));
-      if(summary)inner.append(el("p","",summary));
-      if(body.length>220){const details=el("details",""),sum=el("summary","","Read full update");details.append(sum,el("p","",body));inner.append(details);}
+      const heading=el("h3");richTitle(heading,title);inner.append(meta,heading);
+      if(body.length>650){const details=el("details",""),sum=el("summary","","Read full update");inner.append(el("p","",plainSummary(body,220)));details.append(sum,markdown(body));inner.append(details);}
+      else if(body)inner.append(markdown(body));
       card.append(inner);feed.append(card);
     });
   }
