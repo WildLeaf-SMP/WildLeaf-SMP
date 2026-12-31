@@ -122,7 +122,7 @@
     const posts=items.filter(p=>p&&/^[0-9]{16,22}$/.test(String(p.id))&&clean(p.title,160)).slice(0,8);
     if(!posts.length)return;
     const front=posts[0];
-    set("[data-feature-category]","From Discord");set("[data-feature-date]",formatDate(front.publishedAt));
+    set("[data-feature-category]","From Discord");set("[data-feature-date]",formatDate(front.publishedAt));set("[data-feature-author]","By "+(clean(front.author,80)||"WildLeaf team"));
     richTitle($("[data-feature-title]"),clean(front.title,160));
     const frontSummary=plainSummary(clean(front.body,5000),230);
     set("[data-feature-summary]",frontSummary||"Check out the latest update from WildLeaf.");
@@ -137,7 +137,7 @@
       const card=el("article","news-card"+(imgPath?" with-photo":""));card.id="announcement-"+post.id;
       if(imgPath){const im=el("img","news-card-image");im.alt="Screenshot shared with the "+title+" announcement";im.loading="lazy";im.addEventListener("error",()=>{im.remove();card.classList.remove("with-photo");},{once:true});im.src="./"+imgPath;card.append(im);}
       const inner=el("div","news-card-content"),meta=el("div","news-meta");
-      meta.append(el("span","category","Discord update"),el("time","",formatDate(post.publishedAt)));
+      meta.append(el("span","category","Discord update"),el("time","",formatDate(post.publishedAt)),el("span","news-author","By "+(clean(post.author,80)||"WildLeaf team")));
       const heading=el("h3");richTitle(heading,title);inner.append(meta,heading);
       if(body.length>650){const details=el("details",""),sum=el("summary","","Read full update");inner.append(el("p","",plainSummary(body,220)));details.append(sum,markdown(body));inner.append(details);}
       else if(body)inner.append(markdown(body));
