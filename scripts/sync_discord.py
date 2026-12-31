@@ -102,6 +102,15 @@ def main():
     messages = api_get(f"/channels/{CHANNEL}/messages?limit=25")
     if not isinstance(messages, list):
         raise RuntimeError("Unexpected Discord response.")
+    # Log only aggregate counts; never print Discord message contents or identities.
+    valid_messages = [m for m in messages if isinstance(m, dict)]
+    eligible = [m for m in valid_messages if m.get("type") in (0, 19)]
+    readable = sum(bool(pick_title_body(m)[0]) for m in eligible)
+    print(f"Discord diagnostic: returned={len(messages)}, eligible={len(eligible)}, readable={readable}, channel_has_last_message={bool(channel.get('last_message_id'))}")
+    if not messages and channel.get("last_message_id"):
+        print("No history returned despite existing messages. Check Read Message History in channel permissions.")
+    elif eligible and not readable:
+        print("Messages returned without readable text. Check Message Content Intent in the Discord Developer Portal.")
     posts = []
     for message in messages:
         if not isinstance(message, dict) or message.get("type") not in (0, 19):
