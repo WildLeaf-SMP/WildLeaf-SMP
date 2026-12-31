@@ -130,8 +130,10 @@ def main():
         title, body = pick_title_body(message)
         if not title:
             continue
-        # Never publish account emails, bot tokens, or display names in metadata.
-        posts.append({"id": message_id, "title": title, "body": body, "publishedAt": message.get("timestamp"), "image": get_image(message, message_id)})
+        # The owners approved public Discord usernames for the byline; omit IDs and other identity metadata.
+        author_data = message.get("author") or {}
+        username = sanitize(author_data.get("username"))[:80] if isinstance(author_data, dict) else ""
+        posts.append({"id": message_id, "title": title, "body": body, "author": username or "WildLeaf team", "publishedAt": message.get("timestamp"), "image": get_image(message, message_id)})
         if len(posts) >= 8:
             break
     data = {"source": "discord", "syncedAt": dt.datetime.now(dt.timezone.utc).isoformat(), "announcements": posts}
