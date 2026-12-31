@@ -29,6 +29,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html styles.css script.js config.js announcements.json .nojekyll CNAME _site/
+          cp -R brand-assets _site/
       - name: Fetch Discord announcements
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
